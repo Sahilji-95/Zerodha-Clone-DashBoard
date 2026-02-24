@@ -684,7 +684,7 @@ hr {
   justify-content: space-between;
   font-weight: 300;
   font-size: 0.8rem;
-  position: relative;
+  align-items: center;
 }
 
 .item-info {
@@ -840,4 +840,11 @@ hr {
 
 .action:hover {
   background-color: rgb(212, 212, 212);
+}
+
+.loss {
+  color: red;
+}
+.profit {
+  color: #4caf50;
 }
