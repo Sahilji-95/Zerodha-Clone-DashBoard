@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import VerticalChart from "./VerticalChart";
 
 const Holdings = () => {
   let [allHoldings, setAllHoldings] = useState([]);
@@ -9,6 +10,19 @@ const Holdings = () => {
       setAllHoldings(res.data);
     });
   }, []);
+
+  const labels = allHoldings.map((subArr) => subArr["name"]);
+
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: "Stock Price",
+        data: allHoldings.map((stock) => stock.price),
+        backgroundColor: "rgba(255, 99, 132, 0.5)",
+      },
+    ],
+  };
 
   return (
     <>
@@ -69,6 +83,7 @@ const Holdings = () => {
           <p>P&L</p>
         </div>
       </div>
+      <VerticalChart data={data} />
     </>
   );
 };

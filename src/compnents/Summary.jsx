@@ -1,8 +1,17 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+
 const Summary = () => {
+  const [user, setUser] = useState(null);
+  useEffect(() => {
+    axios.get("http://localhost:3002/me").then((res) => {
+      setUser(res.data);
+    });
+  }, []);
   return (
     <>
       <div className="username">
-        <h6>Hi, User!</h6>
+        <h6>Hi, {user?.firstName + " " + user?.lastName} !</h6>
         <hr className="divider" />
       </div>
 

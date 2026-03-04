@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    axios.get("http://localhost:3002/me").then((res) => {
+      setUser(res.data);
+    });
+  }, []);
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
@@ -19,7 +27,10 @@ const Menu = () => {
   return (
     <div className="menu-container">
       <img src="logo.png" alt="Logo" style={{ width: "50px" }} />
-      <div className="menus">
+      <div
+        className="menus"
+        style={{ marginTop: "1.5rem", marginLeft: "18rem" }}
+      >
         <ul>
           <li>
             <Link
@@ -89,10 +100,13 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
-
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+      </div>
+      <div className="profile" onClick={handleProfileClick}>
+        <div className="avatar align-items-center">
+          {user?.firstName[0] + user?.lastName[0]}
+        </div>
+        <div className="align-items-center">
+          <p className="username ">{user?.firstName}</p>
         </div>
       </div>
     </div>
