@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import ProfileDropDwon from "./ProfileDropDwon";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
@@ -107,6 +108,7 @@ const Menu = () => {
         </div>
         <div className="align-items-center">
           <p className="username ">{user?.firstName}</p>
+          {isProfileDropdownOpen && <ProfileDropDwon />}
         </div>
       </div>
     </div>
